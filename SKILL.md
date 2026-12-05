@@ -208,14 +208,17 @@ else:
     print(df[["trade_date", "pe_ttm", "pb", "total_mv"]])
 ```
 
-### Check northbound flows
+### Check Stock Connect figures
+
+Read [the Stock Connect field notes](moneyflow-hsgt.md) before interpreting the results.
+From 2024-08-19, do not report northbound turnover as net buying; a missing channel is not zero.
 
 ```python
-df = client.moneyflow_hsgt(start_date="20240301", end_date="20240315")
+df = client.moneyflow_hsgt(trade_date="20240819")
 if df.empty:
-    print('No matching data. Check the symbol and query dates.')
+    print('No matching data. Check the trading date.')
 else:
-    print(df[["trade_date", "north_money", "south_money"]])
+    print(df[["trade_date", "north_money", "hgt_ss", "hgt_sz"]])
 ```
 
 ### Chip distribution analysis

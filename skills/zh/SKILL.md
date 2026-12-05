@@ -181,12 +181,14 @@ else:
 
 ### 沪深港通资金
 
+先读[沪深港通字段口径](moneyflow-hsgt.md)。2024-08-19 起，北向成交额不能当作净买入；分项缺失不补零。
+
 ```python
-df = client.moneyflow_hsgt(start_date="20240301", end_date="20240315")
+df = client.moneyflow_hsgt(trade_date="20240819")
 if df.empty:
-    print('没有符合条件的数据，请检查代码和查询日期。')
+    print('没有符合条件的数据，请检查交易日。')
 else:
-    print(df[["trade_date", "north_money", "south_money"]])
+    print(df[["trade_date", "north_money", "hgt_ss", "hgt_sz"]])
 ```
 
 ### 财务指标
