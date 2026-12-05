@@ -293,7 +293,7 @@ by the server; `limit` and `offset` are not public V2 or SDK parameters.
 
 **Rate limit exceeded (429)**
 → Free gets 100 requests/day per API key and resets at midnight in Asia/Shanghai.
-Pro gets 60 requests/minute and Business gets 180 requests/minute, shared across
+Pro gets 100 requests/minute and Business gets 300 requests/minute, shared across
 all data endpoints on the account. Pause requests for the number of seconds in
 `Retry-After` or the MCP tool error before retrying. See
 [request limits](https://asharehub.com/en/docs#rate-limits).

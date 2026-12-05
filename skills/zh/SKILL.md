@@ -23,7 +23,7 @@ metadata:
 不要向 v2 接口发送 `2026-08-15` 这样的 `YYYY-MM-DD` 日期。
 
 收到 `429` 时先暂停请求。免费版按 API Key 每天 100 次，北京时间零点重置。
-Pro 每分钟 60 次，Business 每分钟 180 次，账号的所有数据接口共享额度。
+Pro 每分钟 100 次，Business 每分钟 300 次，账号的所有数据接口共享额度。
 付费套餐触发分钟限流后，按 `Retry-After` 响应头或 MCP 工具错误里的秒数等待后再重试。
 详见[请求限额](https://asharehub.com/zh/docs#rate-limits)。
 
